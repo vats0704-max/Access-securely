@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1220">
+  <meta name="description" content="Access Securely device dashboard">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <title>Access Securely</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-icon">AS</div><div><b>Access Securely</b><small>Remote access</small></div></div>
+    <div class="nav active">▦ &nbsp; Devices</div>
+    <div class="nav">◷ &nbsp; Recent sessions</div>
+    <div class="nav">⚙ &nbsp; Settings</div>
+    <div class="sidebar-bottom"><span class="dot"></span> Local app preview</div>
+  </aside>
+  <main>
+    <header><div><p class="eyebrow">YOUR WORKSPACE</p><h1>Devices</h1><p class="muted">Your trusted computers, in one place.</p></div><div class="avatar">U</div></header>
+    <section class="hero">
+      <div><span class="pill"><span class="dot"></span> PRIVATE DEVICE NETWORK</span>
+      <h2>Connect to your<br>computers securely.</h2>
+      <p>Pair a computer once. It will appear in your trusted device list for future sessions.</p>
+      <button id="pairBtn">＋ Add a device</button></div>
+      <div class="hero-art"><div class="screen"><div class="screen-top"></div><div class="screen-lines"><i></i><i></i><i></i></div><div class="screen-foot">ACCESS SECURELY</div></div><div class="orbit"></div></div>
+    </section>
+    <section class="notice" id="enginePanel"><b>Remote engine</b><p id="engineText">Checking whether RustDesk is installed on this computer…</p><button id="engineBtn" type="button" disabled>Check remote engine</button></section>
+    <section class="section-head"><div><h3>Your trusted devices</h3><p class="muted">Saved on this computer</p></div><span class="count" id="deviceCount">0 devices</span></section>
+    <section id="deviceList" class="device-list"></section>
+    <div class="notice"><b>Prototype status</b><p>The dashboard and local device list are available. The optional RustDesk hand-off can open an installed RustDesk client; it does not yet pair devices or embed remote screen/control inside Access Securely. Secure pairing, account sign-in, relay infrastructure, and in-app remote control remain in development.</p></div>
+    <footer>Access Securely <span id="version"></span> · Desktop + Android-ready web preview</footer>
+  </main>
+  <dialog id="pairDialog">
+    <form method="dialog" id="pairForm">
+      <div class="dialog-head"><div><p class="eyebrow">TRUSTED DEVICE</p><h3>Add a computer</h3></div><button class="close" value="cancel" aria-label="Close">×</button></div>
+      <label>Device name<input id="deviceName" placeholder="e.g. Office PC" required maxlength="48"></label>
+      <label>Platform<select id="platform"><option>Windows</option><option>macOS</option><option>Linux</option><option>Android (planned)</option></select></label>
+      <p class="form-note">This preview saves a device label locally. Real pairing will require installing Access Securely on the other computer and approving the pairing there.</p>
+      <button class="primary" id="saveDevice" value="default">Save device label</button>
+    </form>
+  </dialog>
+  <script src="renderer.js"></script>
+  <script>if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./service-worker.js').catch(()=>{});</script>
+</body>
+</html>
